@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة تعليمية: محاكاة وتحليل سلوك صفحة مشبوهة</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+    .panel {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .badge {
+      display: inline-block;
+      background: #854d0e;
+      color: #fef08a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    input, button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 0;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    input {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
+    button {
+      background: #dc2626;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    pre {
+      background: #020617;
+      color: #93c5fd;
+      padding: 14px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-right: 20px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الجزء الأول: الواجهة المحاكاة -->
+    <div class="panel">
+      <span class="badge">معمل تعليمي — محاكاة للتحليل فقط</span>
+      <h2>فحص سريع للجهاز والحساب (نموذج تدريبي)</h2>
+      <p>في المواقع الاحتيالية، يُستخدم عنوان جذاب لحث المستخدم على التفاعل أو إدخال بيانات. جرّب إدخال اسم مستعار تجريبي واضغط الزر لمراقبة ما تجمعه الصفحة.</p>
+      <input id="testHandle" type="text" placeholder="اكتب اسم مستعار تجريبي (لا تكتب بيانات حقيقية)" />
+      <button id="runSim">تشغيل المحاكاة وتحليل ما تم جمعه</button>
+    </div>
+
+    <!-- الجزء الثاني: مخرجات التحليل -->
+    <div class="panel">
+      <h3>1) ماذا جمعت الصفحة أثناء التفاعل؟</h3>
+      <pre id="collectedOutput">في انتظار الضغط على الزر...</pre>
+    </div>
+
+    <!-- الجزء الثالث: نقطة الدفاع والمواجهة -->
+    <div class="panel">
+      <h3>2) كيف يحلل المدافع هذا السلوك ويواجهه؟</h3>
+      <ul>
+        <li><b>فحص المصدر والرابط:</b> التأكد من دومين الموقع الحقيقي قبل إدخال أي اسم مستخدم أو بيانات.</li>
+        <li><b>مراقبة الحقول المطلوبة:</b> التساؤل لماذا تطلب "أداة فحص" بيانات حساب أو معلومات إضافية لا علاقة لها بالوظيفة.</li>
+        <li><b>فحص السكريبتات والطلبات:</b> فتح أدوات المطور (<code>F12</code>) ومراجعة <code>Elements</code> و<code>Network</code> لمعرفة ماذا يفعل الزر فعلياً.</li>
+        <li><b>تقليل الصلاحيات:</b> عدم منح أذونات المتصفح إلا لمواقع موثوقة ومعلومة السبب.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("runSim").addEventListener("click", () => {
+      const handle = document.getElementById("testHandle").value.trim() || "غير_مدخل";
+      const collectedData = {
+        eventType: "user_button_click",
+        time: new Date().toLocaleString("ar-EG"),
+        enteredDemoAlias: handle,
+        browserInfo: {
+          userAgent: navigator.userAgent,
+          language: navigator.language,
+          platform: navigator.platform || "غير_محدد",
+          screenResolution: `${screen.width}x${screen.height}`
+        },
+        note: "يتم عرض البيانات محلياً في الصفحة التعليمية لأغراض التحليل فقط."
+      };
+
+      console.log("Educational Simulation Log:", collectedData);
+      document.getElementById("collectedOutput").textContent = JSON.stringify(collectedData, null, 2);
+    });
+  </script>
+</body>
+</html>
