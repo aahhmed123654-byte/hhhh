@@ -3,120 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفحة تعليمية: محاكاة وتحليل سلوك صفحة مشبوهة</title>
+  <title>دعوة وصول تفاعلية — مختبر تحليل الجلسة</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #0b1120;
-      color: #e2e8f0;
       margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #070b14;
+      color: #e2e8f0;
       padding: 24px;
     }
-    .container {
-      max-width: 720px;
+    .wrap {
+      max-width: 780px;
       margin: auto;
       display: grid;
       gap: 16px;
     }
-    .panel {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #334155;
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 22px;
     }
-    .badge {
+    .tag {
       display: inline-block;
-      background: #854d0e;
-      color: #fef08a;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       margin-bottom: 10px;
     }
-    input, button {
-      width: 100%;
-      padding: 11px;
-      margin-top: 10px;
-      border-radius: 8px;
-      border: 0;
-      box-sizing: border-box;
-      font-size: 14px;
-    }
-    input {
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #475569;
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
     button {
-      background: #dc2626;
-      color: #fff;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
+    .btn-main {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-main:hover { background: #0369a1; }
+    .btn-ghost {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+    .btn-ghost:hover { background: #334155; }
     pre {
       background: #020617;
-      color: #93c5fd;
+      color: #67e8f9;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
       padding: 14px;
-      border-radius: 8px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      font-size: 12.5px;
       margin-top: 12px;
     }
-    ul {
-      margin: 8px 0 0;
-      padding-right: 20px;
-      line-height: 1.7;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- الجزء الأول: الواجهة المحاكاة -->
-    <div class="panel">
-      <span class="badge">معمل تعليمي — محاكاة للتحليل فقط</span>
-      <h2>فحص سريع للجهاز والحساب (نموذج تدريبي)</h2>
-      <p>في المواقع الاحتيالية، يُستخدم عنوان جذاب لحث المستخدم على التفاعل أو إدخال بيانات. جرّب إدخال اسم مستعار تجريبي واضغط الزر لمراقبة ما تجمعه الصفحة.</p>
-      <input id="testHandle" type="text" placeholder="اكتب اسم مستعار تجريبي (لا تكتب بيانات حقيقية)" />
-      <button id="runSim">تشغيل المحاكاة وتحليل ما تم جمعه</button>
-    </div>
+  <div class="wrap">
+    <section class="card">
+      <span class="tag">بطاقة تفاعل تعليمية — معالجة محلية فقط</span>
+      <h2 style="margin: 0 0 8px;">تأكيد الجلسة وفحص مؤشرات التفاعل</h2>
+      <p style="margin: 0; color: #94a3b8; line-height: 1.7;">
+        واجهة بديلة تحاكي بطاقة تأكيد وصول بسيطة لمناقشة كيف يقرأ المتصفح حالة الأذونات والوقت والتفاعل محلياً دون إرسال أي بيانات خارجية.
+      </p>
 
-    <!-- الجزء الثاني: مخرجات التحليل -->
-    <div class="panel">
-      <h3>1) ماذا جمعت الصفحة أثناء التفاعل؟</h3>
-      <pre id="collectedOutput">في انتظار الضغط على الزر...</pre>
-    </div>
+      <div class="btn-row">
+        <button id="checkBtn" class="btn-main" type="button">تأكيد الجلسة وعرض المؤشرات</button>
+        <button id="toggleDetailsBtn" class="btn-ghost" type="button">إظهار / إخفاء السجل الفني</button>
+      </div>
+    </section>
 
-    <!-- الجزء الثالث: نقطة الدفاع والمواجهة -->
-    <div class="panel">
-      <h3>2) كيف يحلل المدافع هذا السلوك ويواجهه؟</h3>
-      <ul>
-        <li><b>فحص المصدر والرابط:</b> التأكد من دومين الموقع الحقيقي قبل إدخال أي اسم مستخدم أو بيانات.</li>
-        <li><b>مراقبة الحقول المطلوبة:</b> التساؤل لماذا تطلب "أداة فحص" بيانات حساب أو معلومات إضافية لا علاقة لها بالوظيفة.</li>
-        <li><b>فحص السكريبتات والطلبات:</b> فتح أدوات المطور (<code>F12</code>) ومراجعة <code>Elements</code> و<code>Network</code> لمعرفة ماذا يفعل الزر فعلياً.</li>
-        <li><b>تقليل الصلاحيات:</b> عدم منح أذونات المتصفح إلا لمواقع موثوقة ومعلومة السبب.</li>
-      </ul>
-    </div>
+    <section id="detailsBox" class="card">
+      <div style="font-weight: bold; color: #38bdf8;">مخرجات الفحص المحلي (افتح F12 لمراقبة Console وNetwork)</div>
+      <pre id="out">{ "status": "اضغط على تأكيد الجلسة لالتقاط لقطة سلوكية محلية..." }</pre>
+    </section>
   </div>
 
   <script>
-    document.getElementById("runSim").addEventListener("click", () => {
-      const handle = document.getElementById("testHandle").value.trim() || "غير_مدخل";
-      const collectedData = {
-        eventType: "user_button_click",
-        time: new Date().toLocaleString("ar-EG"),
-        enteredDemoAlias: handle,
-        browserInfo: {
-          userAgent: navigator.userAgent,
-          language: navigator.language,
-          platform: navigator.platform || "غير_محدد",
-          screenResolution: `${screen.width}x${screen.height}`
-        },
-        note: "يتم عرض البيانات محلياً في الصفحة التعليمية لأغراض التحليل فقط."
-      };
+    const startTime = performance.now();
+    let clickCount = 0;
 
-      console.log("Educational Simulation Log:", collectedData);
-      document.getElementById("collectedOutput").textContent = JSON.stringify(collectedData, null, 2);
+    const checkBtn = document.getElementById("checkBtn");
+    const toggleDetailsBtn = document.getElementById("toggleDetailsBtn");
+    const detailsBox = document.getElementById("detailsBox");
+    const out = document.getElementById("out");
+
+    async function inspectPermissionsSafe() {
+      if (!navigator.permissions || !navigator.permissions.query) {
+        return { camera: "not_supported", notifications: "not_supported" };
+      }
+      const result = {};
+      for (const name of ["camera", "notifications"]) {
+        try {
+          const st = await navigator.permissions.query({ name });
+          result[name] = st.state;
+        } catch {
+          result[name] = "unavailable";
+        }
+      }
+      return result;
+    }
+
+    checkBtn.addEventListener("click", async () => {
+      clickCount += 1;
+      const perms = await inspectPermissionsSafe();
+      const report = {
+        event: "session_check_triggered",
+        clickCount,
+        elapsedSecondsFromLoad: Number(((performance.now() - startTime) / 1000).toFixed(2)),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        language: navigator.language,
+        online: navigator.onLine,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        permissionsState: perms,
+        localOnlyNotice: "لا يتم إرسال أي بيانات إلى خوادم خارجية."
+      };
+      console.log("[SessionLab]:", report);
+      out.textContent = JSON.stringify(report, null, 2);
+    });
+
+    toggleDetailsBtn.addEventListener("click", () => {
+      detailsBox.classList.toggle("hidden");
     });
   </script>
 </body>
